@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ chapter.title }}, {{ book.title }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('book_page', book_id=book.id) }}">{{ book.title }}: гарчиг руу буцах</a></p>
+<p>{{ book.chapters|length }} бүлгийн {{ number }}-р бүлэг</p>
+<article lang="{{ book.language }}">
+  {% if not has_heading %}<h1>{{ chapter.title }}</h1>{% endif %}
+  {{ content }}
+</article>
+<nav aria-label="Бүлэг хооронд шилжих" class="pager">
+  {% if number > 1 %}
+  <a href="{{ url_for('chapter_page', book_id=book.id, number=number - 1) }}" rel="prev">Өмнөх бүлэг</a>
+  {% endif %}
+  {% if number < book.chapters|length %}
+  <a href="{{ url_for('chapter_page', book_id=book.id, number=number + 1) }}" rel="next">Дараагийн бүлэг</a>
+  {% endif %}
+</nav>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<h1 lang="{{ book.language }}">{{ book.title }}</h1>
+<p>Зохиогч: <span lang="{{ book.language }}">{{ book.author }}</span></p>
+<p><a href="{{ url_for('download', book_id=book.id) }}">EPUB файлыг татах</a></p>
+<h2>Гарчиг</h2>
+<ol lang="{{ book.language }}">
+  {% for chapter in book.chapters %}
+  <li><a href="{{ url_for('chapter_page', book_id=book.id, number=loop.index) }}">{{ chapter.title }}</a></li>
+  {% endfor %}
+</ol>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{% if query %}Хайлт: {{ query }}{% else %}Номын жагсаалт{% endif %}{% endblock %}
+{% block content %}
+<h1>Номын жагсаалт</h1>
+<form role="search" method="get" action="{{ url_for('index') }}">
+  <label for="q">Номын нэр эсвэл зохиогчоор хайх</label>
+  <div class="search-row">
+    <input type="search" id="q" name="q" value="{{ query }}">
+    <button type="submit">Хайх</button>
+  </div>
+</form>
+<h2>{% if query %}«{{ query }}» хайлтаар {% endif %}{{ books|length }} ном олдлоо</h2>
+{% if books %}
+<ul>
+  {% for book in books %}
+  <li lang="{{ book.language }}">
+    <a href="{{ url_for('book_page', book_id=book.id) }}">{{ book.title }}</a>, {{ book.author }}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% if query %}<p><a href="{{ url_for('index') }}">Бүх номыг харах</a></p>{% endif %}
+{% endblock %}

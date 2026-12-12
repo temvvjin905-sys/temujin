@@ -18,3 +18,9 @@
 node_modules/
 dist/
 build/
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+books/
